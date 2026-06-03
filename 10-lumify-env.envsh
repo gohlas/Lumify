@@ -1,0 +1,26 @@
+#!/bin/sh
+# Sourced at container startup (before envsubst) via /docker-entrypoint.d/.
+# Must be a .envsh so the FIREFLY_URL export below reaches the envsubst step.
+
+# env-config.js gets the RAW env var (empty when unset). Writing a fallback
+# here would propagate into localStorage on every page load and clobber the
+# real server the user saved via web setup.
+USER_FIREFLY_URL="$FIREFLY_URL"
+
+# nginx's /ff/ proxy upstream comes per-request from the X-Firefly-URL header
+# sent by the app. FIREFLY_URL is just the map's default for when no header is
+# present, and it has to be a non-empty URL for nginx to accept the config.
+if [ -z "$FIREFLY_URL" ]; then
+  FIREFLY_URL=http://localhost:6182
+fi
+export FIREFLY_URL
+
+# Runtime config the React app reads. FIREFLY_URL + FIREFLY_TOKEN together
+# skip the web setup; otherwise the values come from the gate-password flow.
+mkdir -p /config/logs
+cat > /usr/share/nginx/html/env-config.js <<EOF
+window.__LUMIFY_ENV__ = {
+  fireflyUrl: "${USER_FIREFLY_URL}",
+  fireflyToken: "${FIREFLY_TOKEN:-}"
+};
+EOF

@@ -1,0 +1,10 @@
+node_modules
+dist
+logs
+backup
+config
+.git
+.gitignore
+*.md
+*.zip
+*.ps1

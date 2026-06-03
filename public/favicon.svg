@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" rx="80" fill="#0a0e1a"/>
+
+  <!-- Vertical centre line — taller, drawn first (behind everything) -->
+  <line x1="200" y1="40" x2="200" y2="360" stroke="#c9a84c" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Left loop — drawn on top of vertical line (left side goes OVER) -->
+  <path d="
+    M 200 200
+    C 188 158, 148 128, 106 134
+    C 64 140, 44 168, 44 200
+    C 44 232, 64 260, 106 266
+    C 148 272, 188 242, 200 200
+    Z"
+    fill="none" stroke="#c9a84c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right loop upper arc -->
+  <path d="
+    M 200 200
+    C 212 158, 252 128, 294 134
+    C 336 140, 356 168, 356 200"
+    fill="none" stroke="#c9a84c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right loop lower arc -->
+  <path d="
+    M 356 200
+    C 356 232, 336 260, 294 266
+    C 252 272, 212 242, 200 200"
+    fill="none" stroke="#c9a84c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Gap on right loop at crossing — right loop goes BEHIND the vertical -->
+  <line x1="200" y1="120" x2="200" y2="280" stroke="#0a0e1a" stroke-width="50" stroke-linecap="butt"/>
+
+  <!-- Redraw vertical line over the gap so it reads clean -->
+  <line x1="200" y1="100" x2="200" y2="300" stroke="#c9a84c" stroke-width="4" stroke-linecap="round"/>
+</svg>

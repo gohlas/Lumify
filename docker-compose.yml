@@ -1,0 +1,36 @@
+services:
+  lumify:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lumify
+    restart: always
+    ports:
+      - "6192:80"
+    volumes:
+      # All persistent data lives under ./config
+      # Logs: ./config/logs/  (access.log, error.log, app-errors.log)
+      - ./config:/config
+      # Optional: mount custom translations (add languages without rebuilding)
+      #- ./locales:/usr/share/nginx/html/locales:ro
+    networks:
+      - firefly_iii
+    environment:
+      # Optional: Firefly III address for the nginx proxy (/ff/ -> FIREFLY_URL).
+      # Leave unset to configure the server through the web setup screen - it is
+      # saved to ./config/lumify-config.yaml and read on the next container start.
+      #- FIREFLY_URL=http://localhost:6182
+      # Optional: set FIREFLY_TOKEN to skip the web setup and auto-login.
+      #- FIREFLY_TOKEN=
+      # Logger runs inside the same container - no separate service needed.
+      - LOGGER_HOST=127.0.0.1
+
+networks:
+  firefly_iii:
+    name: firefly_iii
+
+# ----------------------------------------------------------------
+# OPTIONAL AUTO-LOGIN (no web setup required):
+# 1. Set FIREFLY_TOKEN to your Firefly III Personal Access Token
+# 2. Run: docker compose up -d --build
+# ----------------------------------------------------------------
