@@ -6,8 +6,6 @@ import { useT } from '../utils/i18n'
 import Topbar from '../components/layout/Topbar'
 import Icon from '../components/Icon'
 import { getConfiguration, updateConfiguration, getAbout, getAboutUser, getExportUrl, triggerCron } from '../api/firefly'
-import { checkImmichConnection } from '../api/immich'
-import { useImmichStore } from '../store/immich'
 import { version as APP_VERSION } from '../../package.json'
 import clsx from 'clsx'
 
@@ -15,7 +13,6 @@ export default function Options() {
   const { addToast, pwaPrompt, setPwaPrompt } = useUIStore()
   const { theme, setTheme, followSystem, setFollowSystem, coloredIcons, setColoredIcons } = useThemeStore()
   const { lang, langs, setLang } = useI18nStore()
-  const { url: immichUrl, apiKey: immichApiKey, setUrl: setImmichUrl, setApiKey: setImmichApiKey, clear: clearImmich, isConfigured: immichIsConfigured } = useImmichStore()
   const isLight = LIGHT_IDS.has(theme)
   const toggleLightDark = () => { const p = THEME_PAIR_MAP[theme]; if (p) setTheme(p) }
   const t = useT()
@@ -33,13 +30,6 @@ export default function Options() {
   const [cronResult,setCronResult]= useState(null)
   const [firingCron,setFiringCron]= useState(false)
   const [edits,     setEdits]     = useState({})
-
-  // Immich configuration local edit state
-  const [immichUrlDraft,    setImmichUrlDraft]    = useState(immichUrl)
-  const [immichApiKeyDraft, setImmichApiKeyDraft] = useState(immichApiKey)
-  const [immichTesting,     setImmichTesting]     = useState(false)
-  const [immichTestResult,  setImmichTestResult]  = useState(null) // null | 'ok' | 'error'
-  const [immichTestMsg,     setImmichTestMsg]     = useState('')
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -104,38 +94,6 @@ export default function Options() {
     pwaPrompt.prompt()
     const { outcome } = await pwaPrompt.userChoice
     if (outcome === 'accepted') setPwaPrompt(null)
-  }
-
-  const handleImmichSave = () => {
-    setImmichUrl(immichUrlDraft.trim())
-    setImmichApiKey(immichApiKeyDraft.trim())
-    setImmichTestResult(null)
-    addToast('Immich settings saved.', 'success')
-  }
-
-  const handleImmichTest = async () => {
-    const url    = immichUrlDraft.trim()
-    const apiKey = immichApiKeyDraft.trim()
-    if (!url || !apiKey) { addToast('Enter a URL and API key first.', 'error'); return }
-    setImmichTesting(true)
-    setImmichTestResult(null)
-    try {
-      await checkImmichConnection(url, apiKey)
-      setImmichTestResult('ok')
-      setImmichTestMsg('Connected successfully.')
-    } catch (e) {
-      setImmichTestResult('error')
-      const msg = e.response?.data?.message || e.response?.data?.error || e.message || 'Connection failed'
-      setImmichTestMsg(msg)
-    } finally { setImmichTesting(false) }
-  }
-
-  const handleImmichDisconnect = () => {
-    clearImmich()
-    setImmichUrlDraft('')
-    setImmichApiKeyDraft('')
-    setImmichTestResult(null)
-    addToast('Immich disconnected.', 'success')
   }
 
   const grouped = config.reduce((acc, item) => {
@@ -305,73 +263,6 @@ export default function Options() {
                   )}/>
                 </button>
               </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Immich — Memories integration */}
-        <div className="card">
-          <div className="flex items-center gap-2 mb-4">
-            <div className="icon-box text-white/30"><Icon name="photo" size={13} colored/></div>
-            <span className="card-title">Immich</span>
-            {immichIsConfigured() && (
-              <span className="ml-1 text-[10px] text-ok/60 bg-ok/[0.08] border border-ok/15 px-2 py-0.5 rounded-full">Connected</span>
-            )}
-          </div>
-          <p className="text-[11px] text-white/25 mb-4 leading-relaxed">
-            Connect your Immich photo server to show an "On This Day" Memories card on your dashboard.
-            After saving, enable the card from the Dashboard's hidden-cards section.
-          </p>
-          <div className="space-y-3">
-            <div>
-              <label className="block text-[10px] text-white/30 mb-1.5">Immich server URL</label>
-              <input
-                className="input text-[12px]"
-                placeholder="http://immich:2283"
-                value={immichUrlDraft}
-                onChange={e => { setImmichUrlDraft(e.target.value); setImmichTestResult(null) }}
-              />
-            </div>
-            <div>
-              <label className="block text-[10px] text-white/30 mb-1.5">API key</label>
-              <input
-                className="input text-[12px]"
-                type="password"
-                placeholder="Your Immich API key"
-                value={immichApiKeyDraft}
-                onChange={e => { setImmichApiKeyDraft(e.target.value); setImmichTestResult(null) }}
-              />
-            </div>
-
-            {immichTestResult && (
-              <div className={clsx(
-                'text-[11px] p-2.5 rounded-xl flex items-start gap-2',
-                immichTestResult === 'ok'
-                  ? 'text-ok/70 bg-ok/[0.06] border border-ok/15'
-                  : 'text-danger/70 bg-danger/[0.06] border border-danger/15'
-              )}>
-                <Icon name={immichTestResult === 'ok' ? 'check' : 'alert'} size={12} className="flex-shrink-0 mt-0.5"/>
-                {immichTestMsg}
-              </div>
-            )}
-
-            <div className="flex flex-wrap gap-2 pt-1">
-              <button onClick={handleImmichTest} disabled={immichTesting}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.07] text-[12px] text-white/50 hover:bg-white/[0.07] hover:text-white/80 transition-all disabled:opacity-40">
-                <Icon name={immichTesting ? 'refresh' : 'link'} size={12}/>
-                {immichTesting ? 'Testing…' : 'Test connection'}
-              </button>
-              <button onClick={handleImmichSave}
-                className="btn-primary px-4 text-[12px]">
-                Save
-              </button>
-              {immichIsConfigured() && (
-                <button onClick={handleImmichDisconnect}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-danger/[0.06] border border-danger/15 text-[12px] text-danger/60 hover:bg-danger/[0.12] hover:text-danger/80 transition-all">
-                  <Icon name="logout" size={12}/>
-                  Disconnect
-                </button>
-              )}
             </div>
           </div>
         </div>

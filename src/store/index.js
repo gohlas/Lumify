@@ -21,8 +21,7 @@ const DEFAULT_CARDS = [
   { id: 'piggybanks',     label: 'Savings Goals',        visible: true, colSpan: 2 },
   { id: 'expenses',       label: 'Expenses by Category', visible: true, colSpan: 4 },
   { id: 'tags',           label: 'Expenses by Tag',      visible: true, colSpan: 4 },
-  { id: 'recenttx',       label: 'Recent Transactions',  visible: true,  colSpan: 4 },
-  { id: 'immich_memories', label: 'Memories',             visible: false, colSpan: 4 },
+  { id: 'recenttx',       label: 'Recent Transactions',  visible: true, colSpan: 4 },
 ]
 
 const loadLayout = () => {
