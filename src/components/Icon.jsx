@@ -48,6 +48,7 @@ export const ICON_COLORS = {
   menu:         '#94a3b877',
   logout:       '#f8717188',
   butterfly:    '#c9a84c99',
+  photo:        '#a78bfa88',
 }
 
 const icons = {
@@ -89,6 +90,7 @@ const icons = {
   check:         <><polyline points="20 6 9 17 4 12"/></>,
   alert:         <><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></>,
   butterfly:     <><path d="M12 12c-2-2.5-4-4-6-4-2.5 0-4 2-4 4s1.5 4 4 4c2 0 4-1.5 6-4z"/><path d="M12 12c2-2.5 4-4 6-4 2.5 0 4 2 4 4s-1.5 4-4 4c-2 0-4-1.5-6-4z"/><line x1="12" y1="4" x2="12" y2="20" strokeWidth="1.5"/></>,
+  photo:         <><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></>,
   chart:         <><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></>,
   summary:       <><rect x="2" y="3" width="6" height="5" rx="1"/><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="16" y="3" width="6" height="5" rx="1"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="17" x2="22" y2="17"/></>,
   import:        <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="8 11 12 15 16 11"/><line x1="12" y1="3" x2="12" y2="15"/></>,

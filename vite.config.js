@@ -11,6 +11,11 @@ export default defineConfig(({ mode }) => {
     env.VITE_DEV_FIREFLY_URL ||
     'http://localhost:6182'
 
+  const devImmichUrl =
+    process.env.VITE_DEV_IMMICH_URL ||
+    env.VITE_DEV_IMMICH_URL ||
+    'http://localhost:2283'
+
   return {
   plugins: [
     react(),
@@ -74,6 +79,11 @@ export default defineConfig(({ mode }) => {
       '/ff': {
         target: devFireflyUrl,
         rewrite: (path) => path.replace(/^\/ff/, ''),
+        changeOrigin: true,
+      },
+      '/immich-api': {
+        target: devImmichUrl,
+        rewrite: (path) => path.replace(/^\/immich-api/, '/api'),
         changeOrigin: true,
       },
     },

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import ImmichMemoriesCard from '../components/cards/ImmichMemoriesCard'
 import { useNavigate } from 'react-router-dom'
 import { useUIStore, usePeriodStore, useLayoutStore } from '../store'
 import { useCurrencyStore } from '../store/currency'
@@ -808,6 +809,8 @@ export default function Dashboard() {
         </DashboardCard>
       )
 
+      case 'immich_memories': return <ImmichMemoriesCard key={card.id}/>
+
       default: return null
     }
   }
@@ -880,9 +883,10 @@ const CARD_ICONS = {
   budgets:        'target',
   bills:          'bills',
   piggybanks:     'piggybanks',
-  expenses:       'categories',
-  tags:           'tags',
-  recenttx:       'transactions',
+  expenses:        'categories',
+  tags:            'tags',
+  recenttx:        'transactions',
+  immich_memories: 'photo',
 }
 
 // ── Sub-components ─────────────────────────────────────────────
